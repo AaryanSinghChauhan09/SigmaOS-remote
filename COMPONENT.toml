@@ -1,0 +1,26 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-remote"
+kind = "system_tool"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-remote"
+license = "GPL-3.0-or-later"
+description = "Remote access helper — sshd status, sessions, tailscale, Wake-on-LAN."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["remote_management"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; lan verified"
+next_milestone = ""
