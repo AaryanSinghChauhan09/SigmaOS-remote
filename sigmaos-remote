@@ -28,9 +28,36 @@ Usage: $PROG <command> [args]
 EOF
 }
 
+sshd_posture() {
+    # First-obtained-value-wins: drop-ins under sshd_config.d override main file.
+    local files=()
+    local main=/etc/ssh/sshd_config
+    [[ -f "$main" ]] || { echo "  (no sshd_config)"; return; }
+    # drop-ins come first in OpenSSH >=8.2 Include semantics
+    for d in /etc/ssh/sshd_config.d/*.conf; do [[ -f "$d" ]] && files+=("$d"); done
+    files+=("$main")
+    local keys="PasswordAuthentication PermitRootLogin PubkeyAuthentication Port"
+    local k line f
+    for k in $keys; do
+        line=""
+        for f in "${files[@]}"; do
+            # sshd uses first-obtained value; Match blocks ignored (approximation)
+            line=$(grep -iE "^[[:space:]]*$k[[:space:]]" "$f" 2>/dev/null | grep -v '^[[:space:]]*#' | head -1 | sed 's/^[[:space:]]*//')
+            [[ -n "$line" ]] && break
+        done
+        printf '  %-24s %s\n' "$k:" "${line:-<default>}"
+    done
+}
+
 cmd_status() {
     echo "== sshd =="
-    systemctl is-active sshd.service 2>/dev/null || systemctl is-active ssh.service 2>/dev/null || echo "inactive"
+    local st
+    st=$(systemctl is-active sshd.service 2>/dev/null)
+    { [[ -z "$st" || "$st" == "inactive" || "$st" == "unknown" ]]; } && st=$(systemctl is-active ssh.service 2>/dev/null)
+    { [[ -z "$st" || "$st" == "inactive" || "$st" == "unknown" ]]; } && st="inactive"
+    echo "$st"
+    echo "-- posture --"
+    sshd_posture
     echo
     echo "== Remote sessions (who) =="
     who | grep -v "^$USER " | head -10 || echo "  (none)"
