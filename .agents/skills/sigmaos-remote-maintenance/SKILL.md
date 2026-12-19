@@ -1,6 +1,6 @@
 ---
 name: sigmaos-remote-maintenance
-description: Maintain SigmaOS-remote (sigmaos): Remote access helper — sshd status, sessions, tailscale, Wake-on-LAN.
+description: "Maintain SigmaOS-remote (sigmaos): Remote access helper — sshd status, sessions, tailscale, Wake-on-LAN."
 ---
 
 # SigmaOS-remote Maintenance & Parity Skill
