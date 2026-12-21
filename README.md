@@ -24,6 +24,17 @@ Exit code: 0 ok, 1 usage.
 
 bash -n clean; lan verified
 
+## Quick start
+
+```sh
+./sigmaos-remote --help
+```
+
+## What's next
+
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## Build & Test
 
 ```sh
