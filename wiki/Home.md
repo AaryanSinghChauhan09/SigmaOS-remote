@@ -4,7 +4,7 @@ Remote access helper — sshd status, sessions, tailscale, Wake-on-LAN.
 
 ## Overview
 
-`SigmaOS-remote` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-remote` — Remote access helper — sshd status, sessions, tailscale, Wake-on-LAN. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, tested code, and SigmaOS identity only.
 
